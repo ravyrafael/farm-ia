@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FarmDu.IA - Prova de Conceito
 
-## Getting Started
+Uma aplicação web desenvolvida em Next.js que simula funcionalidades de análise farmacêutica com IA.
 
-First, run the development server:
+## 🛠️ Tecnologias
+
+- **Next.js** (App Router)
+- **React**
+- **Tailwind CSS**
+- **axios** para requisições
+- **axios-mock-adapter** para simular API
+- **OpenAI API** para análise inteligente real
+- **zustand** para controle de sessão
+
+## ⚙️ Configuração
+
+### 1. Instalação das dependências
+
+```bash
+npm install
+```
+
+### 2. Configuração das variáveis de ambiente
+
+Copie o arquivo `.env.example` para `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+### 3. Configuração da OpenAI API (OBRIGATÓRIA)
+
+⚠️ **IMPORTANTE**: As funcionalidades de análise sempre usam ChatGPT.
+
+1. Obtenha sua chave da OpenAI em [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+2. Substitua `your_openai_api_key_here` no arquivo `.env.local` pela sua chave real
+3. Sem a chave válida, as análises de receita e exame não funcionarão
+
+### 4. Execução
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔄 Modo de Operação
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### ⚡ Análises com IA (Sempre Ativo)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Chat de Receitas** e **Análise de Exames** sempre usam OpenAI ChatGPT
+- Requer chave válida da OpenAI (`OPENAI_API_KEY`)
+- Fornece análises reais e inteligentes
 
-## Learn More
+### 🔧 Sistema Mock (Apenas Login/Dashboard)
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_USE_FAKE_API=true` - Mock apenas para login e lista de chats
+- `NEXT_PUBLIC_USE_FAKE_API=false` - Para implementar autenticação real futuramente
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📄 Páginas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Landing Page** (`/`) - Apresenta a plataforma
+2. **Login** (`/login`) - Autenticação (admin/1234)
+3. **Dashboard** (`/dashboard`) - Lista de análises
+4. **Chat** (`/chat`) - Análise de receitas
+5. **Exame** (`/exame`) - Análise de exames laboratoriais
 
-## Deploy on Vercel
+## 🔐 Credenciais de Teste
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Usuário**: admin
+- **Senha**: 1234
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔌 Endpoints da API
+
+### Autenticação e Dashboard (Mock)
+
+- `POST /login` - Autenticação simulada
+- `GET /chat/list` - Lista de conversas (simulada)
+
+### Análises com IA (OpenAI ChatGPT)
+
+- `POST /api/chat/analise-receita` - Análise de receitas com ChatGPT
+- `POST /api/chat/analise-exame` - Análise de exames com ChatGPT
+
+## 💡 Funcionalidades
+
+### Análise de Receitas
+
+- Identifica possíveis efeitos colaterais
+- Sugere suplementos complementares
+- Orienta sobre horários de administração
+- Verifica interações medicamentosas
+
+### Análise de Exames
+
+- Interpreta resultados laboratoriais
+- Identifica deficiências
+- Recomenda suplementos
+- Orienta sobre acompanhamento médico
+
+## 🚀 Próximos Passos
+
+- [ ] Implementar OCR para leitura de imagens de exames
+- [ ] Adicionar histórico de conversas
+- [ ] Implementar sistema de notificações
+- [ ] Adicionar dashboard de métricas
+- [ ] Integrar com sistema de farmácia
+
+## ⚠️ Aviso Legal
+
+Esta é uma prova de conceito para fins educacionais. As análises fornecidas não substituem a consulta médica profissional.
